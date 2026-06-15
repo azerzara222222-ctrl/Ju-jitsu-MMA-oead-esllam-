@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Ju-Jitsu & MMA | Oead Esllam</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+        body { font-family: 'Cairo', sans-serif; background: #0f0f0f; color: #fff; text-align: center; padding: 20px; }
+        .container { max-width: 450px; margin: auto; background: linear-gradient(145deg, #222, #111); padding: 30px; border-radius: 20px; border: 1px solid #ff4500; box-shadow: 0 0 25px rgba(255, 69, 0, 0.4); }
+        h1 { color: #ff4500; text-transform: uppercase; letter-spacing: 2px; }
+        input { width: 90%; padding: 12px; margin: 10px 0; border-radius: 10px; border: 1px solid #444; background: #222; color: #fff; text-align: center; }
+        .btn { background: #ff4500; color: white; border: none; padding: 12px 25px; cursor: pointer; border-radius: 30px; font-weight: bold; margin: 10px; transition: 0.3s; }
+        .btn:hover { background: #e03e00; transform: scale(1.05); }
+        .card { display: none; background: #1a1a1a; padding: 25px; border-radius: 20px; border: 2px solid #ff4500; margin-top: 20px; }
+        .profile-img { width: 120px; height: 120px; border-radius: 50%; border: 4px solid #ff4500; object-fit: cover; margin-bottom: 10px; }
+        #details { font-size: 1.2em; color: #ffcc00; margin: 15px 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background: #ff4500; padding: 10px; }
+        td { border: 1px solid #444; padding: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="loginBox">
+    <h1>Ju-Jitsu & MMA</h1>
+    <p>أهلاً بك في منصة المقاتلين</p>
+    <input type="text" id="user" placeholder="Ju-Jutsu/اسم_الرياضي">
+    <input type="password" id="pass" placeholder="كلمة السر">
+    <div id="errorMsg" style="color:#ff4500; font-size:0.9em;"></div>
+    <button class="btn" onclick="login()">دخول</button>
+    <br>
+    <button class="btn" style="background:#444;" onclick="alert('متطلبات التسجيل:\n1. شهادة ميلاد + تصريح أبوي\n2. صورتين شمسيتين\n3. استمارة من المدرب\n4. مبلغ 800دج (500 حقوق + 300 تأمين)')">متطلبات التسجيل</button>
+</div>
+
+<div class="card" id="fighterCard">
+    <!-- الصورة الأصلية المستخرجة من رابطك -->
+    <img src="https://i.ibb.co/hKzZ2vR/RMtthNs.jpg" class="profile-img" alt="Fighter" onerror="this.style.display='none'"> 
+    <h2 id="welcomeMsg" style="color:#ff4500;"></h2>
+    <div id="details"></div>
+    <h3>جدول التدريب (17:30 - 19:00)</h3>
+    <table>
+        <tr><th>اليوم</th><th>النشاط</th></tr>
+        <tr><td>الاثنين</td><td>Kung fu Wuchu</td></tr>
+        <tr><td>الأربعاء</td><td>Ju jutsu Niwaza</td></tr>
+        <tr><td>الجمعة</td><td>MMA</td></tr>
+    </table>
+    <br>
+    <button class="btn" onclick="showAdvice()">نصائح للمقاتل</button>
+    <button class="btn" onclick="showTournaments()">البطولات</button>
+</div>
+
+<script>
+const athletes = [
+    {user: "Ju-Jutsu/Hamza", pass: "حمزة2018", name: "بشيري حمزة", rank: "حزام اخضر اسود", group: "B", birth: "2018/06/19"}
+];
+
+function login() {
+    let u = document.getElementById('user').value;
+    let p = document.getElementById('pass').value;
+    let user = athletes.find(a => a.user === u && a.pass === p);
+    if(user) {
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('fighterCard').style.display = 'block';
+        document.getElementById('welcomeMsg').innerText = "أهلاً بك يا بطل: " + user.name;
+        document.getElementById('details').innerHTML = `الرابط: ${user.rank} <br> المجموعة: ${user.group} <br> الميلاد: ${user.birth}`;
+    } else {
+        document.getElementById('errorMsg').innerText = "بيانات الدخول خاطئة!";
+    }
+}
+
+function showAdvice() {
+    const advice = ["الاستمرارية هي سر التميز.", "لا تتوقف عندما تتعب، توقف عندما تنتهي.", "احترم خصمك في النزال."];
+    alert(advice[Math.floor(Math.random() * advice.length)]);
+}
+
+function showTournaments() {
+    alert("البطولات: معلقة حالياً بسبب مشاكل الاتحادية، ستنطلق قريباً!");
+}
+</script>
+</body>
+</html>
